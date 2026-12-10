@@ -278,6 +278,21 @@
   html{background:#ece6fb;}
   body{max-width:480px;margin:0 auto;box-shadow:0 0 40px rgba(76,42,160,.12);min-height:100vh;}
   .wa-float{right:max(18px,calc(50vw - 240px + 18px));}
+
+  /* ===== Выделенный блок цены ===== */
+  #precios{background:linear-gradient(160deg,#7a4be0 0%,#5a2fc0 100%) !important;position:relative;overflow:hidden;}
+  #precios::before,#precios::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none;}
+  #precios::before{width:260px;height:260px;top:-90px;right:-80px;}
+  #precios::after{width:200px;height:200px;bottom:-70px;left:-70px;}
+  #precios .container{position:relative;z-index:1;}
+  #precios h2,#precios h2 .accent{color:#fff;}
+  #precios h2 .accent{color:#ffd76a;}
+  #precios .lead{color:rgba(255,255,255,.85);}
+  #precios .price.featured{border:0;box-shadow:0 22px 50px rgba(30,10,80,.35);animation:priceGlow 2.6s ease-in-out infinite;}
+  #precios .price .tag{background:#ffd76a;color:#3b1f86;}
+  #precios .price .amount b{font-size:52px;}
+  #precios .price .amount s{font-size:20px;}
+  @keyframes priceGlow{0%,100%{box-shadow:0 22px 50px rgba(30,10,80,.35),0 0 0 0 rgba(255,215,106,.0)}50%{box-shadow:0 22px 50px rgba(30,10,80,.35),0 0 0 8px rgba(255,215,106,.35)}}
 </style>
 </head>
 <body>
