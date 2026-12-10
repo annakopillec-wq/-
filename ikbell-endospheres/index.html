@@ -119,13 +119,23 @@
   .benefit span{font-size:14px;color:var(--muted);}
 
   /* ===== Carousels ===== */
-  .carousel{max-width:620px;margin:0 auto;}
-  .viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;border:2px solid var(--violet-line);background:#fff;}
+  .carousel{margin:0 -20px;}
+  .viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
   .viewport::-webkit-scrollbar{display:none;}
-  .track{display:flex;}
-  .track img{flex:0 0 100%;scroll-snap-align:center;width:100%;}
-  .ba .track img{aspect-ratio:1/1;object-fit:cover;}
-  .reviews .track img{aspect-ratio:1748/886;object-fit:contain;padding:6px;}
+  .track{display:flex;gap:12px;padding:10px 0 14px;}
+  .track::before,.track::after{content:'';flex:0 0 calc(14% - 12px);}
+  .slide{flex:0 0 72%;scroll-snap-align:center;background:#fff;border:2px solid var(--violet-line);border-radius:22px;padding:8px;
+    transition:transform .4s ease, filter .4s ease, opacity .4s ease, border-color .4s;transform:scale(.9);filter:blur(2.5px);opacity:.55;}
+  .slide.active{transform:none;filter:none;opacity:1;border-color:var(--violet);box-shadow:0 14px 34px rgba(108,63,209,.18);}
+  .slide img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;}
+  .slide .cap{display:block;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--violet);padding:8px 0 2px;}
+  .slide.review{padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;}
+  .rv-head{display:flex;align-items:center;gap:10px;}
+  .rv-head .av{width:38px;height:38px;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .rv-head b{display:block;font-size:14.5px;line-height:1.2;}
+  .rv-head small{font-size:12px;color:var(--muted);}
+  .stars{color:#f5b301;letter-spacing:2px;font-size:15px;}
+  .slide.review p{font-size:13px;line-height:1.5;color:var(--ink);}
   .car-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;}
   .arrow{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--violet-line);background:#fff;color:var(--violet);font-size:20px;cursor:pointer;transition:.2s;}
   .arrow:hover{background:var(--violet);color:#fff;border-color:var(--violet);}
@@ -162,7 +172,7 @@
   .contacts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-weight:600;font-size:14.5px;}
   .contacts a{color:#fff;border-bottom:1px dashed rgba(255,255,255,.5);}
 
-  footer{padding:26px 0 90px;border-top:1px solid var(--violet-line);font-size:13px;color:var(--muted);}
+  footer{padding:16px 0 92px;border-top:1px solid var(--violet-line);font-size:13px;color:var(--muted);}
   .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;}
   .foot img{height:44px;}
   .foot a:hover{color:var(--violet);}
@@ -246,7 +256,6 @@
     <nav>
       <ul>
         <li><a href="#tratamiento">Tratamiento</a></li>
-        <li><a href="#proceso">Cómo funciona</a></li>
         <li><a href="#resultados">Antes y después</a></li>
         <li><a href="#precios">Precios</a></li>
         <li><a href="#opiniones">Opiniones</a></li>
@@ -264,9 +273,9 @@
         <h1>Cuerpo firme y <span class="accent">sin celulitis</span> con Body Endosphères</h1>
         <div class="hero-pic"><img src="img/hero.jpeg" alt="Chica con cuerpo tonificado"></div>
       </div>
-      <p class="sub">Tratamiento corporal de última generación: efecto lifting y reducción de volumen, <b>sin dolor y sin cirugía</b>.</p>
+      <p class="sub">Con el <b>aparato Endosphères original italiano</b>: efecto lifting y reducción de volumen, sin dolor y sin cirugía.</p>
       <ul class="checks">
-        <li>Sin dolor</li><li>Sin cirugía</li><li>Sesión de 60 min</li><li>Todo el cuerpo</li>
+        <li>Aparato original 🇮🇹</li><li>Sin dolor</li><li>Sin cirugía</li><li>Sesión de 60 min</li>
       </ul>
       <div class="hero-cta">
         <a class="btn-wa pulse wa" href="#" target="_blank" rel="noopener" data-msg="general"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>Reservar por WhatsApp</a>
@@ -302,36 +311,16 @@
   </div>
 </section>
 
-<!-- PROCESO -->
-<section class="soft" id="proceso">
-  <div class="container process-grid">
-    <div class="process-photo reveal">
-      <img src="img/leviga-cellulite.jpeg" alt="Sesión de Body Endosphères en las piernas" loading="lazy">
-      <span class="process-tag">Microvibración Compresiva</span>
-    </div>
-    <div>
-      <h2>Tu sesión, <span class="accent">paso a paso</span></h2>
-      <div class="steps">
-        <div class="step reveal"><div><h3>Consulta y plan</h3><p>Vemos tus zonas y objetivos y elegimos el programa adecuado para ti.</p></div></div>
-        <div class="step reveal"><div><h3>Las esferas trabajan</h3><p>Un cilindro con esferas de silicona gira sobre la piel y crea una microvibración con compresión rítmica.</p></div></div>
-        <div class="step reveal"><div><h3>Se activa el cuerpo</h3><p>Mejora la circulación y el drenaje linfático, se eliminan líquidos y los tejidos se alisan y reafirman.</p></div></div>
-        <div class="step reveal"><div><h3>Notas la diferencia</h3><p>Sensación de ligereza y piel más firme. Con un ciclo de sesiones, el resultado se mantiene.</p></div></div>
-      </div>
-      <a class="btn-wa wa" href="#" target="_blank" rel="noopener" data-msg="consulta"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>Quiero mi consulta</a>
-    </div>
-  </div>
-</section>
-
 <!-- VENTAJAS -->
 <section>
   <div class="container">
     <h2>¿Por qué <span class="accent">Endosphères</span> en Ik Bell?</h2>
-    <p class="lead">Un método no invasivo, cómodo y con resultados clínicamente probados.</p>
+    <p class="lead">Trabajamos con el <b class="accent">aparato Endosphères original, fabricado en Italia</b>: un método no invasivo, cómodo y con resultados clínicamente probados.</p>
     <div class="benefits">
+      <div class="benefit reveal"><div><b>Aparato original italiano</b><span>Tecnología Endosphères auténtica, hecha en Italia.</span></div></div>
       <div class="benefit reveal"><div><b>Clínicamente probado</b><span>Resultados demostrados por universidades e institutos médicos.</span></div></div>
       <div class="benefit reveal"><div><b>Sin dolor</b><span>Se siente como un masaje intenso y agradable.</span></div></div>
       <div class="benefit reveal"><div><b>Sin cirugía</b><span>Remodela tu figura sin agujas ni quirófano.</span></div></div>
-      <div class="benefit reveal"><div><b>Sin recuperación</b><span>Después de la sesión sigues con tu día con normalidad.</span></div></div>
       <div class="benefit reveal"><div><b>Plan individual</b><span>Cada programa se adapta a tus zonas y objetivos.</span></div></div>
       <div class="benefit reveal"><div><b>En el centro</b><span>Avda. Villajoyosa, 12, Benidorm.</span></div></div>
     </div>
@@ -346,12 +335,12 @@
     <div class="carousel ba">
       <div class="viewport" id="baView">
         <div class="track">
-          <img src="img/ik/ba1.avif" alt="Antes y después – Body Endosphères">
-          <img src="img/ik/ba2.avif" alt="Antes y después – Body Endosphères">
-          <img src="img/ik/ba3.avif" alt="Antes y después – Body Endosphères">
-          <img src="img/ik/ba4.avif" alt="Antes y después – Body Endosphères">
-          <img src="img/ik/ba5.avif" alt="Antes y después – Body Endosphères">
-          <img src="img/ik/ba6.avif" alt="Antes y después – Body Endosphères">
+          <div class="slide"><img src="img/ik/ba1.avif" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
+          <div class="slide"><img src="img/ik/ba2.avif" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
+          <div class="slide"><img src="img/ik/ba3.avif" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
+          <div class="slide"><img src="img/ik/ba4.avif" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
+          <div class="slide"><img src="img/ik/ba5.avif" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
+          <div class="slide"><img src="img/ik/ba6.avif" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
         </div>
       </div>
       <div class="car-nav"><button class="arrow" id="baPrev" aria-label="Anterior">‹</button><div class="dots" id="baDots"></div><button class="arrow" id="baNext" aria-label="Siguiente">›</button></div>
@@ -378,12 +367,12 @@
     <div class="carousel reviews">
       <div class="viewport" id="rvView">
         <div class="track">
-          <img src="img/1.webp" alt="Opinión de clienta">
-          <img src="img/2.webp" alt="Opinión de clienta">
-          <img src="img/3.webp" alt="Opinión de clienta">
-          <img src="img/4.webp" alt="Opinión de clienta">
-          <img src="img/5.webp" alt="Opinión de clienta">
-          <img src="img/6.webp" alt="Opinión de clienta">
+          <div class="slide review"><div class="rv-head"><span class="av">V</span><div><b>Valeria Castillo</b><small>hace 1 mes</small></div></div><div class="stars">★★★★★</div><p>¡Endosphères es la mejor inversión en tu cuerpo! Siempre me sentí acomplejada por la celulitis, aunque hago ejercicio y llevo una alimentación saludable. Pero solo después del tratamiento con Endosphères noté cómo mi piel se volvió más firme y la celulitis en mis muslos y glúteos se hizo menos visible.</p></div>
+          <div class="slide review"><div class="rv-head"><span class="av">D</span><div><b>Daniela Pérez</b><small>hace 2 meses</small></div></div><div class="stars">★★★★★</div><p>Después de tener un bebé, mi cuerpo cambió mucho: hinchazón, piel flácida y centímetros extra en el abdomen y las piernas... Una amiga me recomendó hacer un tratamiento de Endosphères con Iryna, ¡y fue la mejor decisión! Después de unas pocas sesiones, sentí una increíble ligereza, mi abdomen se volvió más firme y, lo más importante, mi bienestar mejoró.</p></div>
+          <div class="slide review"><div class="rv-head"><span class="av">B</span><div><b>Beatriz Navarro</b><small>hace 3 meses</small></div></div><div class="stars">★★★★★</div><p>He probado muchos salones y especialistas, pero nunca encontré una atención como la de Iryna. Ella realmente sabe lo que hace, siente el cuerpo del cliente y trabaja para obtener resultados. Estoy muy satisfecha con el tratamiento: ¡perdí 6 cm en mis muslos y mis piernas están perfectamente tonificadas!</p></div>
+          <div class="slide review"><div class="rv-head"><span class="av">S</span><div><b>Silvia Carrasco</b><small>hace 4 meses</small></div></div><div class="stars">★★★★★</div><p>Trabajo en una oficina y paso muchas horas sentada, lo que provocó problemas de hinchazón en las piernas y aumento de peso. Después del tratamiento con Endosphères, mis piernas se ven más delgadas y la hinchazón desapareció por completo. ¡Ahora no imagino mi vida sin esta maravillosa técnica!</p></div>
+          <div class="slide review"><div class="rv-head"><span class="av">V</span><div><b>Verónica Galvez</b><small>hace 5 meses</small></div></div><div class="stars">★★★★★</div><p>Fui a mi primera sesión sin muchas expectativas, pero después del primer tratamiento noté que mi piel estaba más firme. Después de varias sesiones, la celulitis se redujo significativamente. ¡Esto realmente funciona! Recomiendo a Iryna a todas mis amigas.</p></div>
+          <div class="slide review"><div class="rv-head"><span class="av">M</span><div><b>Monica Pincay</b><small>hace 6 meses</small></div></div><div class="stars">★★★★★</div><p>Después del tratamiento con Endosphères, no solo perdí volumen, sino que también noté una gran mejora en mi piel. Ahora está más lisa, firme y con una apariencia más joven, ¡como si hubiera rejuvenecido 5 años! Recomiendo este masaje a cualquiera que quiera un cuerpo tonificado sin dolor ni dietas extremas.</p></div>
         </div>
       </div>
       <div class="car-nav"><button class="arrow" id="rvPrev" aria-label="Anterior">‹</button><div class="dots" id="rvDots"></div><button class="arrow" id="rvNext" aria-label="Siguiente">›</button></div>
@@ -424,9 +413,8 @@
 
 <footer>
   <div class="container foot">
-    <img src="img/ik/logo.png" alt="Ik Bell">
-    <span>© <span id="year"></span> Ik Bell · Body Endosphères Therapy en Benidorm</span>
-    <span><a href="https://endospheres-benidorm.site/policies/politica.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="https://endospheres-benidorm.site/policies/cookies.html" target="_blank" rel="noopener">Cookies</a></span>
+    <span>© <span id="year"></span> Ik Bell · Benidorm</span>
+    <span><a href="https://endospheres-benidorm.site/policies/politica.html" target="_blank" rel="noopener">Privacidad</a> · <a href="https://endospheres-benidorm.site/policies/cookies.html" target="_blank" rel="noopener">Cookies</a></span>
   </div>
 </footer>
 
@@ -442,7 +430,7 @@
     whatsapp: "34655062009",
     single: { new: "45€", old: "65€" },
     packages: [
-      { name: "1 sesión", desc: "Sesión de 60 minutos de Body Endosphères. Ideal para probar.", new: "45€", old: "65€" },
+      { name: "1 sesión", desc: "Sesión de 60 minutos con el aparato original italiano. Ideal para probar.", new: "45€", old: "65€" },
       { name: "Bono de 6 sesiones", desc: "Ciclo completo para un efecto duradero: menos celulitis, más firmeza y menos volumen.", new: "270€", old: "360€", tag: "El más elegido", featured: true }
     ],
     messages: {
@@ -482,16 +470,23 @@
 
   // Carousels
   function carousel(viewId, dotsId, prevId, nextId, ms){
-    const v = document.getElementById(viewId), slides = v.querySelectorAll('img'), dw = document.getElementById(dotsId);
+    const v = document.getElementById(viewId), slides = [...v.querySelectorAll('.slide')], dw = document.getElementById(dotsId);
     let i = 0, timer;
-    slides.forEach((_, n) => { const b = document.createElement('button'); b.className = 'dot' + (n ? '' : ' active'); b.setAttribute('aria-label', 'Ir a ' + (n + 1)); b.onclick = () => { go(n); restart(); }; dw.appendChild(b); });
-    const dots = dw.querySelectorAll('.dot');
-    function go(n){ i = (n + slides.length) % slides.length; v.scrollTo({ left: i * v.clientWidth, behavior: 'smooth' }); dots.forEach((d, k) => d.classList.toggle('active', k === i)); }
+    slides.forEach((_, n) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', 'Ir a ' + (n + 1)); b.onclick = () => { go(n); restart(); }; dw.appendChild(b); });
+    const dots = [...dw.querySelectorAll('.dot')];
+    const mark = () => { slides.forEach((s, k) => s.classList.toggle('active', k === i)); dots.forEach((d, k) => d.classList.toggle('active', k === i)); };
+    const left = n => slides[n].offsetLeft - (v.clientWidth - slides[n].offsetWidth) / 2;
+    function go(n, instant){ i = (n + slides.length) % slides.length; v.scrollTo({ left: left(i), behavior: instant ? 'auto' : 'smooth' }); mark(); }
     function restart(){ clearInterval(timer); timer = setInterval(() => go(i + 1), ms); }
     document.getElementById(prevId).onclick = () => { go(i - 1); restart(); };
     document.getElementById(nextId).onclick = () => { go(i + 1); restart(); };
-    let t; v.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { i = Math.round(v.scrollLeft / v.clientWidth); dots.forEach((d, k) => d.classList.toggle('active', k === i)); }, 100); });
-    restart();
+    let t; v.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
+      const c = v.scrollLeft + v.clientWidth / 2; let best = 0, bd = 1e9;
+      slides.forEach((s, k) => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - c); if (d < bd) { bd = d; best = k; } });
+      if (best !== i) { i = best; mark(); } }, 80); });
+    v.addEventListener('pointerdown', () => clearInterval(timer));
+    window.addEventListener('resize', () => go(i, true));
+    go(0, true); restart();
   }
   carousel('baView', 'baDots', 'baPrev', 'baNext', 5000);
   carousel('rvView', 'rvDots', 'rvPrev', 'rvNext', 6000);
