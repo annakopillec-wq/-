@@ -227,6 +227,11 @@
     .header-wa{padding:11px 13px !important;}
   }
 
+  .hero-top{display:grid;grid-template-columns:1fr 42%;gap:14px;align-items:stretch;margin-bottom:14px;}
+  .hero-top h1{margin:0;align-self:center;}
+  .hero-pic{position:relative;padding:0 8px 8px 0;min-height:220px;}
+  .hero-pic::before{content:'';position:absolute;inset:8px 0 0 8px;border:2px solid var(--violet);border-radius:22px;}
+  .hero-pic img{position:relative;width:100%;height:100%;object-fit:cover;object-position:52% 12%;border-radius:22px;box-shadow:var(--shadow);}
   /* ===== Только мобильная версия: на любом экране сайт шириной с телефон ===== */
   html{background:#ece6fb;}
   body{max-width:480px;margin:0 auto;box-shadow:0 0 40px rgba(76,42,160,.12);min-height:100vh;}
@@ -255,8 +260,10 @@
 <section class="hero" id="top">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow">Salón Ik Bell · Benidorm</span>
-      <h1>Cuerpo firme y <span class="accent">sin celulitis</span> con Body Endosphères</h1>
+      <div class="hero-top">
+        <h1>Cuerpo firme y <span class="accent">sin celulitis</span> con Body Endosphères</h1>
+        <div class="hero-pic"><img src="img/hero.jpeg" alt="Chica con cuerpo tonificado"></div>
+      </div>
       <p class="sub">Tratamiento corporal de última generación: efecto lifting y reducción de volumen, <b>sin dolor y sin cirugía</b>.</p>
       <ul class="checks">
         <li>Sin dolor</li><li>Sin cirugía</li><li>Sesión de 60 min</li><li>Todo el cuerpo</li>
@@ -265,10 +272,6 @@
         <a class="btn-wa pulse wa" href="#" target="_blank" rel="noopener" data-msg="general"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>Reservar por WhatsApp</a>
         <div class="price-chip"><small>1 sesión</small><b data-cfg="single.new">45€</b><s data-cfg="single.old">65€</s></div>
       </div>
-    </div>
-    <div class="hero-photo reveal">
-      <img src="img/hero.jpeg" alt="Cuerpo tonificado con Body Endosphères Therapy">
-      <div class="hero-badge"><b>97,8%</b><span>clientes satisfechos*</span></div>
     </div>
   </div>
 </section>
@@ -288,7 +291,6 @@
 <!-- TRATAMIENTO -->
 <section id="tratamiento">
   <div class="container">
-    <span class="eyebrow">El tratamiento</span>
     <h2>¿Qué trabaja <span class="accent">Body Endosphères</span>?</h2>
     <p class="lead">Tratamiento Total Body: de los pies al cuello y de los glúteos a los brazos. Actúa sobre las causas, no solo sobre el aspecto.</p>
     <div class="cards">
@@ -308,7 +310,6 @@
       <span class="process-tag">Microvibración Compresiva</span>
     </div>
     <div>
-      <span class="eyebrow">Cómo funciona</span>
       <h2>Tu sesión, <span class="accent">paso a paso</span></h2>
       <div class="steps">
         <div class="step reveal"><div><h3>Consulta y plan</h3><p>Vemos tus zonas y objetivos y elegimos el programa adecuado para ti.</p></div></div>
@@ -324,7 +325,6 @@
 <!-- VENTAJAS -->
 <section>
   <div class="container">
-    <span class="eyebrow">Ventajas</span>
     <h2>¿Por qué <span class="accent">Endosphères</span> en Ik Bell?</h2>
     <p class="lead">Un método no invasivo, cómodo y con resultados clínicamente probados.</p>
     <div class="benefits">
@@ -341,7 +341,6 @@
 <!-- ANTES Y DESPUÉS -->
 <section class="soft" id="resultados">
   <div class="container center">
-    <span class="eyebrow">Resultados</span>
     <h2>Antes y <span class="accent">después</span></h2>
     <p class="lead">Resultados reales de clientas del salón Ik Bell.</p>
     <div class="carousel ba">
@@ -365,7 +364,6 @@
 <section id="precios">
   <div class="container">
     <div class="center">
-      <span class="eyebrow">Precios</span>
       <h2>Elige tu <span class="accent">programa</span></h2>
       <p class="lead">Reserva por WhatsApp en un minuto: te respondemos y elegimos el día que te venga mejor.</p>
     </div>
@@ -376,7 +374,6 @@
 <!-- OPINIONES -->
 <section class="soft" id="opiniones">
   <div class="container center">
-    <span class="eyebrow">Opiniones</span>
     <h2>Qué dicen nuestras <span class="accent">clientas</span></h2>
     <div class="carousel reviews">
       <div class="viewport" id="rvView">
@@ -398,7 +395,6 @@
 <section id="faq">
   <div class="container">
     <div class="center">
-      <span class="eyebrow">FAQ</span>
       <h2>Preguntas <span class="accent">frecuentes</span></h2>
     </div>
     <div class="faq">
