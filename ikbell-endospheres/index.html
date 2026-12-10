@@ -254,8 +254,10 @@
     -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,#000 82%,transparent 100%);}
   .hero-timer{margin-top:10px;}
   .hero-timer small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px;}
-  .hero-timer .t{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:17px;color:var(--violet);}
-  .hero-timer .t span{background:var(--violet);color:#fff;border-radius:8px;padding:3px 7px;min-width:34px;text-align:center;font-variant-numeric:tabular-nums;}
+  .hero-timer .t{display:inline-flex;gap:5px;}
+  .hero-timer .t div{display:flex;flex-direction:column;align-items:center;}
+  .hero-timer .t span{background:var(--violet);color:#fff;border-radius:8px;padding:3px 0;width:38px;text-align:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;}
+  .hero-timer .t i{font-style:normal;font-size:10px;font-weight:700;color:var(--muted);margin-top:2px;}
   h3.mini{text-align:center;font-size:16px;margin:4px 0 10px;color:var(--ink);}
   .problems{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;}
   .problem{border:1.5px solid var(--violet-line);border-radius:16px;padding:12px;background:#fff;}
@@ -306,7 +308,7 @@
             <small>1 sesión · 60 min</small>
             <div><b data-cfg="single.new">45€</b><s data-cfg="single.old">65€</s></div>
           </div>
-          <div class="hero-timer"><small>La oferta termina en</small><div class="t"><span id="tH">00</span>:<span id="tM">00</span>:<span id="tS">00</span></div></div>
+          <div class="hero-timer"><small>La oferta termina en</small><div class="t"><div><span id="tD">0</span><i>días</i></div><div><span id="tH">00</span><i>horas</i></div><div><span id="tM">00</span><i>min</i></div><div><span id="tS">00</span><i>seg</i></div></div></div>
         </div>
         <div class="hero-pic"><img src="img/girl.webp" alt="Chica con cuerpo tonificado"></div>
       </div>
@@ -333,20 +335,13 @@
 <section id="tratamiento">
   <div class="container">
     <h2>¿Por qué <span class="accent">Endosphères</span> en Ik Bell?</h2>
-    <p class="lead">Trabajamos con el <b class="accent">aparato Endosphères original, fabricado en Italia</b>: tratamiento corporal completo, sin dolor y sin cirugía.</p>
+    <p class="lead">Trabajamos con el <b class="accent">aparato Endosphères original, fabricado en Italia</b>. Es un tratamiento integral para todo el cuerpo, <b>con resultados clínicamente probados</b>, sin dolor y sin cirugía. Y a cada clienta le preparamos un <b>plan individual</b> según sus zonas y objetivos.</p>
     <h3 class="mini">¿Qué problemas resuelve?</h3>
     <div class="problems">
       <div class="problem reveal"><b>Celulitis</b><span>Reduce la piel de naranja y alisa los tejidos.</span></div>
       <div class="problem reveal"><b>Piernas pesadas</b><span>Reactiva la circulación y el drenaje linfático.</span></div>
       <div class="problem reveal"><b>Flacidez</b><span>Reafirma la piel de glúteos, piernas y brazos.</span></div>
       <div class="problem reveal"><b>Grasa localizada</b><span>Remodela abdomen, cintura, brazos y piernas.</span></div>
-    </div>
-    <h3 class="mini">¿Por qué con nosotras?</h3>
-    <div class="benefits">
-      <div class="benefit reveal"><div><b>Aparato original italiano</b><span>Tecnología Endosphères auténtica, hecha en Italia.</span></div></div>
-      <div class="benefit reveal"><div><b>Clínicamente probado</b><span>Resultados demostrados por universidades e institutos médicos.</span></div></div>
-      <div class="benefit reveal"><div><b>Sin dolor ni cirugía</b><span>Se siente como un masaje intenso y agradable.</span></div></div>
-      <div class="benefit reveal"><div><b>Plan individual</b><span>Cada programa se adapta a tus zonas y objetivos.</span></div></div>
     </div>
     <div class="after-cta"><a class="btn-wa wa" href="#" target="_blank" rel="noopener" data-msg="consulta"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>Quiero mi sesión</a></div>
   </div>
@@ -533,7 +528,8 @@
   function tick(){
     const now = new Date(), end = new Date(now); end.setHours(23, 59, 59, 999);
     const d = Math.max(0, end - now), p = v => String(v).padStart(2, '0');
-    document.getElementById('tH').textContent = p(Math.floor(d / 36e5));
+    document.getElementById('tD').textContent = Math.floor(d / 864e5);
+    document.getElementById('tH').textContent = p(Math.floor(d / 36e5) % 24);
     document.getElementById('tM').textContent = p(Math.floor(d / 6e4) % 60);
     document.getElementById('tS').textContent = p(Math.floor(d / 1e3) % 60);
   }
