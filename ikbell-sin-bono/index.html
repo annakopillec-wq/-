@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ik Bell | Body Endosphères Therapy en Benidorm</title>
+<meta name="claude:search" content="Página móvil de un salón de Body Endosphères en Benidorm: oferta con precio y cuenta atrás, problemas que trata, antes y después, precios, opiniones y preguntas frecuentes. Diseño blanco con acentos violeta y botones verdes de WhatsApp para reservar. Landing page de estética corporal.">
+<meta name="description" content="Salón Ik Bell en Benidorm: Body Endosphères Therapy contra la celulitis, la grasa localizada y la flacidez. Sin dolor y sin cirugía. Reserva por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --violet:#6c3fd1;
+    --violet-deep:#4f2aa3;
+    --violet-soft:#f4f0ff;
+    --violet-line:#ddd2fb;
+    --ink:#1e1633;
+    --muted:#655d78;
+    --wa:#25d366;
+    --wa-deep:#13a84f;
+    --white:#ffffff;
+    --shadow:0 12px 32px rgba(76,42,160,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;overflow-x:hidden;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .container{max-width:1120px;margin:0 auto;padding:0 20px;}
+  section{padding:64px 0;}
+  .accent{color:var(--violet);}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--violet);
+    background:var(--violet-soft);border:1px solid var(--violet-line);padding:6px 14px;border-radius:50px;margin-bottom:14px;}
+  h1,h2,h3{line-height:1.15;font-weight:800;letter-spacing:-.5px;}
+  h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:12px;}
+  .lead{color:var(--muted);font-size:16px;max-width:620px;margin-bottom:28px;}
+  .center{text-align:center;}
+  .center .lead{margin-left:auto;margin-right:auto;}
+  .soft{background:var(--violet-soft);}
+
+  /* ===== WhatsApp buttons ===== */
+  .btn-wa{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(135deg,var(--wa),var(--wa-deep));color:#fff;font-weight:800;font-size:16px;
+    padding:16px 30px;border-radius:50px;box-shadow:0 10px 24px rgba(19,168,79,.32);
+    transition:transform .25s ease, box-shadow .25s ease;overflow:hidden;white-space:nowrap;}
+  .btn-wa svg{width:22px;height:22px;flex-shrink:0;}
+  .btn-wa:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(19,168,79,.42);}
+  .btn-wa:active{transform:scale(.97);}
+  .btn-wa::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;
+    background:linear-gradient(115deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;}
+  @keyframes shine{0%{left:-60%;}45%,100%{left:140%;}}
+  .btn-wa.sm{font-size:14px;padding:11px 20px;}
+  .btn-wa.block{width:100%;}
+  .btn-wa.pulse{animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 10px 24px rgba(19,168,79,.32);}50%{box-shadow:0 10px 24px rgba(19,168,79,.32),0 0 0 10px rgba(37,211,102,.14);}}
+
+  /* ===== Header ===== */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--violet-line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;}
+  .logo img{height:54px;width:auto;}
+  nav ul{display:flex;gap:26px;}
+  nav a{font-weight:600;font-size:14.5px;color:var(--ink);position:relative;padding:4px 0;}
+  nav a::after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--violet);transition:width .25s;}
+  nav a:hover{color:var(--violet);}
+  nav a:hover::after{width:100%;}
+
+  /* ===== Hero ===== */
+  .hero{padding:48px 0 64px;background:radial-gradient(circle at 85% 20%,var(--violet-soft),transparent 55%);}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+  .hero h1{font-size:clamp(32px,4.8vw,54px);margin-bottom:16px;}
+  .hero p.sub{font-size:17px;color:var(--muted);margin-bottom:22px;max-width:520px;}
+  .checks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+  .checks li{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;border:1.5px solid var(--violet-line);border-radius:50px;padding:7px 14px;background:#fff;}
+  .checks li::before{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--violet);color:#fff;font-size:11px;}
+  .hero-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .price-chip{line-height:1.2;}
+  .price-chip small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;}
+  .price-chip b{font-size:26px;color:var(--violet);}
+  .price-chip s{color:var(--muted);font-size:15px;margin-left:6px;}
+  .hero-photo{position:relative;padding:0 18px 18px 0;}
+  .hero-photo::before{content:'';position:absolute;inset:18px 0 0 18px;border:2px solid var(--violet);border-radius:28px;}
+  .hero-photo img{position:relative;border-radius:28px;width:100%;aspect-ratio:4/4.3;object-fit:cover;object-position:55% 15%;box-shadow:var(--shadow);}
+  .hero-badge{position:absolute;left:-14px;bottom:44px;background:#fff;border:1.5px solid var(--violet-line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);}
+  .hero-badge b{display:block;font-size:22px;color:var(--violet);line-height:1.1;}
+  .hero-badge span{font-size:12.5px;color:var(--muted);font-weight:600;}
+
+  /* ===== Stats ===== */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .stat{border:1.5px solid var(--violet-line);border-radius:20px;padding:22px 16px;text-align:center;background:#fff;}
+  .stat b{display:block;font-size:34px;font-weight:800;color:var(--violet);line-height:1.1;}
+  .stat span{font-size:14px;color:var(--muted);font-weight:600;}
+  .note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center;}
+
+  /* ===== Cards ===== */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .card{background:#fff;border:1.5px solid var(--violet-line);border-radius:20px;padding:22px 20px;transition:border-color .25s, transform .25s, box-shadow .25s;}
+  .card:hover{border-color:var(--violet);transform:translateY(-4px);box-shadow:var(--shadow);}
+  .card .ic{width:46px;height:46px;border-radius:14px;background:var(--violet-soft);color:var(--violet);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
+  .card h3{font-size:17px;margin-bottom:6px;}
+  .card p{font-size:14px;color:var(--muted);}
+
+  /* ===== Process ===== */
+  .process-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;}
+  .process-photo{position:relative;}
+  .process-photo img{border-radius:24px;width:100%;aspect-ratio:4/3.4;object-fit:cover;border:2px solid var(--violet);padding:8px;background:#fff;}
+  .process-tag{position:absolute;right:16px;top:16px;background:var(--violet);color:#fff;font-weight:800;font-size:13px;padding:8px 14px;border-radius:50px;}
+  .steps{counter-reset:s;display:flex;flex-direction:column;gap:12px;margin-bottom:24px;}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:#fff;border:1.5px solid var(--violet-line);border-radius:18px;padding:14px 16px;}
+  .step::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;border:2px solid var(--violet);color:var(--violet);
+    font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;}
+  .step h3{font-size:16px;margin-bottom:2px;}
+  .step p{font-size:14px;color:var(--muted);}
+
+  /* ===== Benefits ===== */
+  .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .benefit{display:flex;gap:12px;align-items:flex-start;padding:18px;border-left:4px solid var(--violet);background:#fff;border-radius:0 16px 16px 0;box-shadow:var(--shadow);}
+  .benefit b{display:block;font-size:15.5px;}
+  .benefit span{font-size:14px;color:var(--muted);}
+
+  /* ===== Carousels ===== */
+  .carousel{margin:0 -20px;}
+  .viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+  .viewport::-webkit-scrollbar{display:none;}
+  .track{display:flex;gap:12px;padding:10px 0 14px;}
+  .track::before,.track::after{content:'';flex:0 0 calc(14% - 12px);}
+  .slide{flex:0 0 72%;scroll-snap-align:center;background:#fff;border:2px solid var(--violet-line);border-radius:22px;padding:8px;
+    transition:transform .4s ease, filter .4s ease, opacity .4s ease, border-color .4s;transform:scale(.9);filter:blur(2.5px);opacity:.55;}
+  .track.nojump .slide{transition:none;}
+  .slide.active{transform:none;filter:none;opacity:1;border-color:var(--violet);box-shadow:0 14px 34px rgba(108,63,209,.18);}
+  .slide img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;}
+  .slide .cap{display:block;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--violet);padding:8px 0 2px;}
+  .slide.review{padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;}
+  .rv-head{display:flex;align-items:center;gap:10px;}
+  .rv-head .av{width:38px;height:38px;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .rv-head b{display:block;font-size:14.5px;line-height:1.2;}
+  .rv-head small{font-size:12px;color:var(--muted);}
+  .stars{color:#f5b301;letter-spacing:2px;font-size:15px;}
+  .slide.review p{font-size:13px;line-height:1.5;color:var(--ink);}
+  .car-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;}
+  .arrow{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--violet-line);background:#fff;color:var(--violet);font-size:20px;cursor:pointer;transition:.2s;}
+  .arrow:hover{background:var(--violet);color:#fff;border-color:var(--violet);}
+  .dots{display:flex;gap:7px;}
+  .dot{width:9px;height:9px;border-radius:50%;border:none;background:var(--violet-line);cursor:pointer;padding:0;transition:.2s;}
+  .dot.active{background:var(--violet);transform:scale(1.3);}
+  .after-cta{text-align:center;margin-top:26px;}
+
+  /* ===== Prices ===== */
+  .prices{display:grid;grid-template-columns:1fr;gap:18px;max-width:380px;margin:0 auto;}
+  .price{position:relative;border:1.5px solid var(--violet-line);border-radius:24px;padding:26px 24px;background:#fff;display:flex;flex-direction:column;gap:6px;}
+  .price.featured{border:2px solid var(--violet);box-shadow:0 18px 40px rgba(108,63,209,.16);}
+  .price .tag{position:absolute;top:-13px;left:24px;background:var(--violet);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:50px;letter-spacing:.4px;}
+  .price h3{font-size:19px;}
+  .price p{font-size:14px;color:var(--muted);}
+  .price .amount{display:flex;align-items:baseline;gap:10px;margin:8px 0 14px;}
+  .price .amount b{font-size:40px;color:var(--violet);line-height:1;}
+  .price .amount s{color:var(--muted);font-size:17px;}
+
+  /* ===== FAQ ===== */
+  .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
+  .faq details{border:1.5px solid var(--violet-line);border-radius:16px;background:#fff;padding:0 18px;transition:border-color .2s;}
+  .faq details[open]{border-color:var(--violet);}
+  .faq summary{list-style:none;cursor:pointer;font-weight:700;padding:16px 0;display:flex;justify-content:space-between;gap:14px;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:'+';color:var(--violet);font-size:22px;line-height:1;transition:transform .25s;}
+  .faq details[open] summary::after{transform:rotate(45deg);}
+  .faq details p{color:var(--muted);font-size:14.5px;padding-bottom:16px;}
+
+  /* ===== Final CTA ===== */
+  .final{background:linear-gradient(135deg,var(--violet) 0%,var(--violet-deep) 100%);color:#fff;border-radius:28px;padding:44px 28px;text-align:center;}
+  .final h2{color:#fff;}
+  .final p{color:rgba(255,255,255,.85);max-width:540px;margin:0 auto 24px;}
+  .contacts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-weight:600;font-size:14.5px;}
+  .contacts a{color:#fff;border-bottom:1px dashed rgba(255,255,255,.5);}
+
+  footer{padding:16px 0 92px;border-top:1px solid var(--violet-line);font-size:13px;color:var(--muted);}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;}
+  .foot img{height:44px;}
+  .foot a:hover{color:var(--violet);}
+
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;
+    background:linear-gradient(135deg,var(--wa),var(--wa-deep));display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 26px rgba(19,168,79,.45);animation:pulse 2.4s ease-in-out infinite;transition:transform .2s;}
+  .wa-float:hover{transform:scale(1.08);}
+  .wa-float svg{width:30px;height:30px;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}.btn-wa::after,.btn-wa.pulse,.wa-float{animation:none;}}
+
+  @media all{
+    .cards{grid-template-columns:repeat(2,1fr);}
+    .benefits{grid-template-columns:1fr 1fr;}
+  }
+  @media all{
+    nav{display:none;}
+    .hero-grid,.process-grid{grid-template-columns:1fr;gap:28px;}
+    .hero-photo{max-width:420px;margin:0 auto;}
+  }
+  @media all{
+    section{padding:44px 0;}
+    .logo img{height:46px;}
+    .nav{height:64px;}
+    .hero{padding:24px 0 40px;}
+    .hero h1{font-size:31px;}
+    .hero p.sub{font-size:15px;margin-bottom:16px;}
+    .checks{gap:6px;margin-bottom:20px;}
+    .checks li{font-size:12.5px;padding:6px 10px;}
+    .hero-cta .btn-wa{width:100%;}
+    .hero-photo{display:none;}
+    .lead{font-size:14.5px;margin-bottom:20px;}
+    h2{font-size:25px;}
+    .stats{gap:8px;}
+    .stat{padding:16px 6px;border-radius:16px;}
+    .stat b{font-size:24px;}
+    .stat span{font-size:12px;}
+    .cards{gap:10px;}
+    .card{padding:14px;}
+    .card .ic{width:38px;height:38px;font-size:18px;margin-bottom:8px;}
+    .card h3{font-size:14.5px;}
+    .card p{font-size:12.5px;line-height:1.45;}
+    .process-photo{display:none;}
+    .step{grid-template-columns:36px 1fr;gap:10px;padding:10px 12px;}
+    .step::before{width:36px;height:36px;font-size:15px;}
+    .step h3{font-size:14.5px;}
+    .step p{font-size:13px;line-height:1.45;}
+    .benefits{grid-template-columns:1fr 1fr;gap:8px;}
+    .benefit{padding:10px 10px 10px 12px;border-left-width:3px;}
+    .benefit b{font-size:13.5px;line-height:1.3;margin-bottom:2px;}
+    .benefit span{font-size:12px;line-height:1.4;display:block;}
+    .prices{grid-template-columns:1fr;gap:20px;}
+    .price{padding:22px 18px 18px;}
+    .price .amount{margin:4px 0 10px;}
+    .price .amount b{font-size:34px;}
+    .final{padding:32px 18px;border-radius:22px;}
+    .btn-wa{font-size:15px;padding:15px 22px;}
+    .header-wa span{display:none;}
+    .header-wa{padding:11px 13px !important;}
+  }
+
+  .hero{padding:18px 0 36px !important;overflow:hidden;}
+  .hero-top{display:grid;grid-template-columns:1fr 46%;gap:6px;align-items:end;margin-bottom:18px;}
+  .hero-txt{padding-bottom:8px;}
+  .hero-top h1{font-size:28px !important;line-height:1.12;margin:0 0 10px;}
+  .hero .hero-txt p.sub{font-size:14px;line-height:1.45;margin-bottom:14px;}
+  .hero-price{border:1.5px solid var(--violet-line);background:#fff;border-radius:16px;padding:10px 14px;display:inline-block;box-shadow:var(--shadow);}
+  .hero-price small{display:block;font-size:12px;font-weight:700;color:var(--muted);}
+  .hero-price b{font-size:30px;color:var(--violet);line-height:1.1;}
+  .hero-price s{font-size:16px;color:var(--muted);margin-left:6px;}
+  .hero-pic{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-height:270px;}
+  .hero-pic::before{content:'';position:absolute;left:50%;bottom:6%;width:96%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(circle,#e4d9ff 0%,#f1ebff 60%,transparent 72%);border:2px solid var(--violet-line);}
+  .hero-pic img{position:relative;width:118%;max-width:none;margin-right:-14%;
+    -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,#000 82%,transparent 100%);}
+  .hero-timer{margin-top:10px;}
+  .hero-timer small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+  .hero-timer .t{display:inline-flex;gap:5px;}
+  .hero-timer .t div{display:flex;flex-direction:column;align-items:center;}
+  .hero-timer .t span{background:var(--violet);color:#fff;border-radius:8px;padding:3px 0;width:38px;text-align:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;}
+  .hero-timer .t i{font-style:normal;font-size:10px;font-weight:700;color:var(--muted);margin-top:2px;}
+  h3.mini{text-align:center;font-size:16px;margin:4px 0 10px;color:var(--ink);}
+  .problems{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;}
+  .problem{border:1.5px solid var(--violet-line);border-radius:16px;padding:12px;background:#fff;}
+  .problem b{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:2px;}
+  .problem b::before{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--violet);color:#fff;font-size:11px;flex-shrink:0;}
+  .problem span{font-size:12px;line-height:1.4;color:var(--muted);display:block;}
+  /* ===== Заголовки по центру, меньше отступы ===== */
+  section h2{text-align:center;}
+  section .lead{text-align:center;margin-left:auto;margin-right:auto;margin-bottom:18px;}
+  section{padding:30px 0 !important;}
+  section.soft[style]{padding:22px 0 !important;}
+  section[style*="padding-top:0"]{padding-top:0 !important;}
+  .hero{padding:14px 0 26px !important;}
+  .after-cta{margin-top:18px;}
+  .card h3{margin-bottom:4px;}
+  /* ===== Только мобильная версия: на любом экране сайт шириной с телефон ===== */
+  html{background:#ece6fb;}
+  body{max-width:480px;margin:0 auto;box-shadow:0 0 40px rgba(76,42,160,.12);min-height:100vh;}
+  .wa-float{right:max(18px,calc(50vw - 240px + 18px));}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo" aria-label="Ik Bell"><img src="img/ik/logo.png" alt="Ik Bell"></a>
+    <nav>
+      <ul>
+        <li><a href="#tratamiento">Tratamiento</a></li>
+        <li><a href="#resultados">Antes y después</a></li>
+        <li><a href="#precios">Precio</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+      </ul>
+    </nav>
+    <a class="btn-wa sm wa header-wa" href="#" target="_blank" rel="noopener" data-msg="general"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.94.95-3.47-.22-.36a9.37 9.37 0 0 1-1.44-5c0-5.2 4.23-9.42 9.43-9.42a9.36 9.36 0 0 1 6.66 2.76 9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.43 9.42zm8.03-17.45A11.3 11.3 0 0 0 12.05.72C5.8.72.7 5.8.7 12.07c0 2 .52 3.95 1.52 5.67L.6 23.6l6-1.57a11.3 11.3 0 0 0 5.43 1.38h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></svg><span>Reservar</span></a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-top">
+        <div class="hero-txt">
+          <h1>Cuerpo firme y <span class="accent">sin celulitis</span></h1>
+          <p class="sub">Body Endosphères con el <b>aparato original italiano</b>. Sin dolor y sin cirugía.</p>
+          <div class="hero-price">
+            <small>1 sesión · 60 min</small>
+            <div><b data-cfg="single.new">45€</b><s data-cfg="single.old">65€</s></div>
+          </div>
+          <div class="hero-timer"><small>La oferta termina en</small><div class="t"><div><span id="tD">0</span><i>días</i></div><div><span id="tH">00</span><i>horas</i></div><div><span id="tM">00</span><i>min</i></div><div><span id="tS">00</span><i>seg</i></div></div></div>
+        </div>
+        <div class="hero-pic"><img src="img/girl.webp" alt="Chica con cuerpo tonificado"></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn-wa pulse wa" href="#" target="_blank" rel="noopener" data-msg="general"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>Reservar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="soft" style="padding:40px 0;">
+  <div class="container">
+    <div class="stats">
+      <div class="stat reveal"><b>97,8%</b><span>pacientes satisfechos</span></div>
+      <div class="stat reveal"><b>2</b><span>tallas menos</span></div>
+      <div class="stat reveal"><b>-3 cm</b><span>en el muslo</span></div>
+    </div>
+    <p class="note">* Después de los primeros doce tratamientos. Datos registrados por Studio Endosphères, SIES 2008.</p>
+  </div>
+</section>
+
+<!-- POR QUÉ IK BELL -->
+<section id="tratamiento">
+  <div class="container">
+    <h2>¿Por qué <span class="accent">Endosphères</span> en Ik Bell?</h2>
+    <p class="lead">Trabajamos con el <b class="accent">aparato Endosphères original, fabricado en Italia</b>. Es un tratamiento integral para todo el cuerpo, <b>con resultados clínicamente probados</b>, sin dolor y sin cirugía. Y a cada clienta le preparamos un <b>plan individual</b> según sus zonas y objetivos.</p>
+    <h3 class="mini">¿Qué problemas resuelve?</h3>
+    <div class="problems">
+      <div class="problem reveal"><b>Celulitis</b><span>Reduce la piel de naranja y alisa los tejidos.</span></div>
+      <div class="problem reveal"><b>Piernas pesadas</b><span>Reactiva la circulación y el drenaje linfático.</span></div>
+      <div class="problem reveal"><b>Flacidez</b><span>Reafirma la piel de glúteos, piernas y brazos.</span></div>
+      <div class="problem reveal"><b>Grasa localizada</b><span>Remodela abdomen, cintura, brazos y piernas.</span></div>
+    </div>
+    <div class="after-cta"><a class="btn-wa wa" href="#" target="_blank" rel="noopener" data-msg="consulta"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>Quiero mi sesión</a></div>
+  </div>
+</section>
+
+<!-- ANTES Y DESPUÉS -->
+<section class="soft" id="resultados">
+  <div class="container center">
+    <h2>Antes y <span class="accent">después</span></h2>
+    <p class="lead">Resultados reales de clientas del salón Ik Bell.</p>
+    <div class="carousel ba">
+      <div class="viewport" id="baView">
+        <div class="track">
+          <div class="slide"><img src="img/ik/ba1.webp" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
+          <div class="slide"><img src="img/ik/ba2.webp" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
+          <div class="slide"><img src="img/ik/ba3.webp" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
+          <div class="slide"><img src="img/ik/ba4.webp" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
+          <div class="slide"><img src="img/ik/ba5.webp" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
+          <div class="slide"><img src="img/ik/ba6.webp" alt="Antes y después – Body Endosphères"><span class="cap">Antes · Después</span></div>
+        </div>
+      </div>
+      <div class="car-nav"><button class="arrow" id="baPrev" aria-label="Anterior">‹</button><div class="dots" id="baDots"></div><button class="arrow" id="baNext" aria-label="Siguiente">›</button></div>
+    </div>
+    <div class="after-cta"><a class="btn-wa wa" href="#" target="_blank" rel="noopener" data-msg="resultado"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>Quiero el mismo resultado</a></div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="container">
+    <div class="center">
+      <h2>Tu <span class="accent">sesión</span></h2>
+      <p class="lead">Reserva por WhatsApp en un minuto: te respondemos y elegimos el día que te venga mejor.</p>
+    </div>
+    <div class="prices" id="prices"></div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="soft" id="opiniones">
+  <div class="container center">
+    <h2>Qué dicen nuestras <span class="accent">clientas</span></h2>
+    <div class="carousel reviews">
+      <div class="viewport" id="rvView">
+        <div class="track">
+          <div class="slide review"><div class="rv-head"><span class="av">V</span><div><b>Valeria Castillo</b><small>hace 1 mes</small></div></div><div class="stars">★★★★★</div><p>¡Endosphères es la mejor inversión en tu cuerpo! Siempre me sentí acomplejada por la celulitis, aunque hago ejercicio y llevo una alimentación saludable. Pero solo después del tratamiento con Endosphères noté cómo mi piel se volvió más firme y la celulitis en mis muslos y glúteos se hizo menos visible.</p></div>
+          <div class="slide review"><div class="rv-head"><span class="av">D</span><div><b>Daniela Pérez</b><small>hace 2 meses</small></div></div><div class="stars">★★★★★</div><p>Después de tener un bebé, mi cuerpo cambió mucho: hinchazón, piel flácida y centímetros extra en el abdomen y las piernas... Una amiga me recomendó hacer un tratamiento de Endosphères con Iryna, ¡y fue la mejor decisión! Después de unas pocas sesiones, sentí una increíble ligereza, mi abdomen se volvió más firme y, lo más importante, mi bienestar mejoró.</p></div>
+          <div class="slide review"><div class="rv-head"><span class="av">B</span><div><b>Beatriz Navarro</b><small>hace 3 meses</small></div></div><div class="stars">★★★★★</div><p>He probado muchos salones y especialistas, pero nunca encontré una atención como la de Iryna. Ella realmente sabe lo que hace, siente el cuerpo del cliente y trabaja para obtener resultados. Estoy muy satisfecha con el tratamiento: ¡perdí 6 cm en mis muslos y mis piernas están perfectamente tonificadas!</p></div>
+          <div class="slide review"><div class="rv-head"><span class="av">S</span><div><b>Silvia Carrasco</b><small>hace 4 meses</small></div></div><div class="stars">★★★★★</div><p>Trabajo en una oficina y paso muchas horas sentada, lo que provocó problemas de hinchazón en las piernas y aumento de peso. Después del tratamiento con Endosphères, mis piernas se ven más delgadas y la hinchazón desapareció por completo. ¡Ahora no imagino mi vida sin esta maravillosa técnica!</p></div>
+          <div class="slide review"><div class="rv-head"><span class="av">V</span><div><b>Verónica Galvez</b><small>hace 5 meses</small></div></div><div class="stars">★★★★★</div><p>Fui a mi primera sesión sin muchas expectativas, pero después del primer tratamiento noté que mi piel estaba más firme. Después de varias sesiones, la celulitis se redujo significativamente. ¡Esto realmente funciona! Recomiendo a Iryna a todas mis amigas.</p></div>
+          <div class="slide review"><div class="rv-head"><span class="av">M</span><div><b>Monica Pincay</b><small>hace 6 meses</small></div></div><div class="stars">★★★★★</div><p>Después del tratamiento con Endosphères, no solo perdí volumen, sino que también noté una gran mejora en mi piel. Ahora está más lisa, firme y con una apariencia más joven, ¡como si hubiera rejuvenecido 5 años! Recomiendo este masaje a cualquiera que quiera un cuerpo tonificado sin dolor ni dietas extremas.</p></div>
+        </div>
+      </div>
+      <div class="car-nav"><button class="arrow" id="rvPrev" aria-label="Anterior">‹</button><div class="dots" id="rvDots"></div><button class="arrow" id="rvNext" aria-label="Siguiente">›</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="center">
+      <h2>Preguntas <span class="accent">frecuentes</span></h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>¿Duele?</summary><p>No. Es una terapia sin dolor y sin cirugía; la mayoría de clientas la describen como un masaje intenso y agradable.</p></details>
+      <details class="reveal"><summary>¿Cuánto dura una sesión?</summary><p>60 minutos. Después puedes seguir con tu día con normalidad.</p></details>
+      <details class="reveal"><summary>¿Cuántas sesiones necesito?</summary><p>Depende de tus zonas y objetivos. Para un efecto duradero recomendamos un ciclo de sesiones; en la primera visita te proponemos un plan individual.</p></details>
+      <details class="reveal"><summary>¿Qué zonas se pueden tratar?</summary><p>Todo el cuerpo: piernas, glúteos, abdomen, cintura, espalda y brazos.</p></details>
+      <details class="reveal"><summary>¿Hay contraindicaciones?</summary><p>Antes de empezar te hacemos unas preguntas sobre tu salud. No se recomienda, por ejemplo, durante el embarazo o con trombosis o problemas vasculares graves. Ante cualquier duda, consúltanos.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="final reveal">
+      <h2>Reserva tu sesión en Ik Bell</h2>
+      <p>Escríbenos por WhatsApp: te asesoramos sobre las zonas a tratar y te damos cita el día que prefieras.</p>
+      <a class="btn-wa pulse wa" href="#" target="_blank" rel="noopener" data-msg="general"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>Escribir por WhatsApp</a>
+      <div class="contacts">
+        <a href="https://maps.google.com/?q=Avda.+Villajoyosa+12+Benidorm" target="_blank" rel="noopener">📍 Avda. Villajoyosa, 12, local 1, Benidorm</a>
+        <a href="tel:+34655062009">📞 +34 655 06 20 09</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <span>© <span id="year"></span> Ik Bell · Benidorm</span>
+    <span><a href="https://endospheres-benidorm.site/policies/politica.html" target="_blank" rel="noopener">Privacidad</a> · <a href="https://endospheres-benidorm.site/policies/cookies.html" target="_blank" rel="noopener">Cookies</a></span>
+  </div>
+</footer>
+
+<a class="wa-float wa" href="#" target="_blank" rel="noopener" data-msg="general" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><use href="#wa-icon"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa-icon" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.94.95-3.47-.22-.36a9.37 9.37 0 0 1-1.44-5c0-5.2 4.23-9.42 9.43-9.42a9.36 9.36 0 0 1 6.66 2.76 9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.43 9.42zm8.03-17.45A11.3 11.3 0 0 0 12.05.72C5.8.72.7 5.8.7 12.07c0 2 .52 3.95 1.52 5.67L.6 23.6l6-1.57a11.3 11.3 0 0 0 5.43 1.38h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></symbol>
+</svg>
+
+<script>
+  // ====== НАСТРОЙКИ: меняйте только этот блок ======
+  const CONFIG = {
+    whatsapp: "34655062009",
+    single: { new: "45€", old: "65€" },
+    packages: [
+      { name: "1 sesión · 60 min", desc: "Sesión de 60 minutos con el aparato Endosphères original italiano. Sin dolor y sin cirugía.", new: "45€", old: "65€", tag: "Precio especial", featured: true }
+    ],
+    messages: {
+      general: "¡Hola Ik Bell! Quiero reservar una sesión de Body Endosphères.",
+      consulta: "¡Hola Ik Bell! Me gustaría una consulta sobre Body Endosphères.",
+      resultado: "¡Hola Ik Bell! He visto los resultados antes/después y quiero reservar Body Endosphères."
+    }
+  };
+  // ===================================================
+
+  const wa = (t) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+
+  document.querySelectorAll('[data-cfg]').forEach(el => {
+    const [k, f] = el.dataset.cfg.split('.');
+    if (CONFIG[k] && CONFIG[k][f] != null) el.textContent = CONFIG[k][f];
+  });
+
+  const box = document.getElementById('prices');
+  CONFIG.packages.forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'price reveal' + (p.featured ? ' featured' : '');
+    d.innerHTML = `${p.tag ? '<span class="tag"></span>' : ''}<h3></h3><p></p>
+      <div class="amount"><b></b><s></s></div>
+      <a class="btn-wa block wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>Reservar</a>`;
+    if (p.tag) d.querySelector('.tag').textContent = p.tag;
+    d.querySelector('h3').textContent = p.name;
+    d.querySelector('p').textContent = p.desc;
+    d.querySelector('.amount b').textContent = p.new;
+    d.querySelector('.amount s').textContent = p.old || '';
+    d.querySelector('a').dataset.text = `¡Hola Ik Bell! Quiero reservar «${p.name}» de Body Endosphères (${p.new}).`;
+    box.appendChild(d);
+  });
+
+  document.querySelectorAll('a.wa').forEach(a => {
+    a.href = wa(a.dataset.text || CONFIG.messages[a.dataset.msg] || CONFIG.messages.general);
+  });
+
+  // Carousels
+  function carousel(viewId, dotsId, prevId, nextId, ms){
+    const v = document.getElementById(viewId), track = v.querySelector('.track'), dw = document.getElementById(dotsId);
+    const real = [...track.querySelectorAll('.slide')], n = real.length;
+    // клоны слева и справа — для бесконечной прокрутки
+    real.forEach(s => { const c = s.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+    real.slice().reverse().forEach(s => { const c = s.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.insertBefore(c, track.firstChild); });
+    const slides = [...track.querySelectorAll('.slide')];
+    let i = n, timer, busy = false;
+    real.forEach((_, k) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', 'Ir a ' + (k + 1)); b.onclick = () => { go(n + k); restart(); }; dw.appendChild(b); });
+    const dots = [...dw.querySelectorAll('.dot')];
+    const mark = () => { slides.forEach((s, k) => s.classList.toggle('active', k === i)); dots.forEach((d, k) => d.classList.toggle('active', k === i % n)); };
+    const left = k => { const r = slides[k].getBoundingClientRect(), vr = v.getBoundingClientRect(); return v.scrollLeft + (r.left - vr.left) - (vr.width - r.width) / 2; };
+    function jump(k){ track.classList.add('nojump'); i = k; v.scrollTo({ left: left(k), behavior: 'auto' }); mark(); requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('nojump'))); }
+    function go(k){ i = k; v.scrollTo({ left: left(k), behavior: 'smooth' }); mark(); }
+    function settle(){
+      const vr = v.getBoundingClientRect(), c = vr.left + vr.width / 2; let best = i, bd = 1e9;
+      slides.forEach((s, k) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - c); if (d < bd) { bd = d; best = k; } });
+      if (best < n) jump(best + n); else if (best >= 2 * n) jump(best - n); else if (best !== i) { i = best; mark(); }
+    }
+    function restart(){ clearInterval(timer); timer = setInterval(() => go(i + 1), ms); }
+    document.getElementById(prevId).onclick = () => { go(i - 1); restart(); };
+    document.getElementById(nextId).onclick = () => { go(i + 1); restart(); };
+    let t; v.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(settle, 140); });
+    v.addEventListener('pointerdown', () => clearInterval(timer));
+    v.addEventListener('pointerup', restart);
+    window.addEventListener('resize', () => jump(i));
+    jump(n); restart();
+  }
+  carousel('baView', 'baDots', 'baPrev', 'baNext', 5000);
+  carousel('rvView', 'rvDots', 'rvPrev', 'rvNext', 6000);
+
+  // Reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Таймер до конца дня (по времени посетителя)
+  function tick(){
+    const now = new Date(), end = new Date(now); end.setHours(23, 59, 59, 999);
+    const d = Math.max(0, end - now), p = v => String(v).padStart(2, '0');
+    document.getElementById('tD').textContent = Math.floor(d / 864e5);
+    document.getElementById('tH').textContent = p(Math.floor(d / 36e5) % 24);
+    document.getElementById('tM').textContent = p(Math.floor(d / 6e4) % 60);
+    document.getElementById('tS').textContent = p(Math.floor(d / 1e3) % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
