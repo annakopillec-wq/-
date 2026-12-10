@@ -126,6 +126,7 @@
   .track::before,.track::after{content:'';flex:0 0 calc(14% - 12px);}
   .slide{flex:0 0 72%;scroll-snap-align:center;background:#fff;border:2px solid var(--violet-line);border-radius:22px;padding:8px;
     transition:transform .4s ease, filter .4s ease, opacity .4s ease, border-color .4s;transform:scale(.9);filter:blur(2.5px);opacity:.55;}
+  .track.nojump .slide{transition:none;}
   .slide.active{transform:none;filter:none;opacity:1;border-color:var(--violet);box-shadow:0 14px 34px rgba(108,63,209,.18);}
   .slide img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;}
   .slide .cap{display:block;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--violet);padding:8px 0 2px;}
@@ -237,7 +238,7 @@
     .header-wa{padding:11px 13px !important;}
   }
 
-  .hero{padding:18px 0 36px !important;}
+  .hero{padding:18px 0 36px !important;overflow:hidden;}
   .hero-top{display:grid;grid-template-columns:1fr 46%;gap:6px;align-items:end;margin-bottom:18px;}
   .hero-txt{padding-bottom:8px;}
   .hero-top h1{font-size:28px !important;line-height:1.12;margin:0 0 10px;}
@@ -319,6 +320,7 @@
       <div class="card reveal"><div class="ic">≈</div><h3>Piernas pesadas</h3><p>Reactiva la circulación y el drenaje linfático.</p></div>
       <div class="card reveal"><div class="ic">↑</div><h3>Flacidez</h3><p>Reafirma la piel de glúteos, piernas y brazos.</p></div>
     </div>
+    <div class="after-cta"><a class="btn-wa wa" href="#" target="_blank" rel="noopener" data-msg="consulta"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>Quiero mi sesión</a></div>
   </div>
 </section>
 
@@ -481,23 +483,32 @@
 
   // Carousels
   function carousel(viewId, dotsId, prevId, nextId, ms){
-    const v = document.getElementById(viewId), slides = [...v.querySelectorAll('.slide')], dw = document.getElementById(dotsId);
-    let i = 0, timer;
-    slides.forEach((_, n) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', 'Ir a ' + (n + 1)); b.onclick = () => { go(n); restart(); }; dw.appendChild(b); });
+    const v = document.getElementById(viewId), track = v.querySelector('.track'), dw = document.getElementById(dotsId);
+    const real = [...track.querySelectorAll('.slide')], n = real.length;
+    // клоны слева и справа — для бесконечной прокрутки
+    real.forEach(s => { const c = s.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+    real.slice().reverse().forEach(s => { const c = s.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.insertBefore(c, track.firstChild); });
+    const slides = [...track.querySelectorAll('.slide')];
+    let i = n, timer, busy = false;
+    real.forEach((_, k) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', 'Ir a ' + (k + 1)); b.onclick = () => { go(n + k); restart(); }; dw.appendChild(b); });
     const dots = [...dw.querySelectorAll('.dot')];
-    const mark = () => { slides.forEach((s, k) => s.classList.toggle('active', k === i)); dots.forEach((d, k) => d.classList.toggle('active', k === i)); };
-    const left = n => { const r = slides[n].getBoundingClientRect(), vr = v.getBoundingClientRect(); return v.scrollLeft + (r.left - vr.left) - (vr.width - r.width) / 2; };
-    function go(n, instant){ i = (n + slides.length) % slides.length; v.scrollTo({ left: left(i), behavior: instant ? 'auto' : 'smooth' }); mark(); }
+    const mark = () => { slides.forEach((s, k) => s.classList.toggle('active', k === i)); dots.forEach((d, k) => d.classList.toggle('active', k === i % n)); };
+    const left = k => { const r = slides[k].getBoundingClientRect(), vr = v.getBoundingClientRect(); return v.scrollLeft + (r.left - vr.left) - (vr.width - r.width) / 2; };
+    function jump(k){ track.classList.add('nojump'); i = k; v.scrollTo({ left: left(k), behavior: 'auto' }); mark(); requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('nojump'))); }
+    function go(k){ i = k; v.scrollTo({ left: left(k), behavior: 'smooth' }); mark(); }
+    function settle(){
+      const vr = v.getBoundingClientRect(), c = vr.left + vr.width / 2; let best = i, bd = 1e9;
+      slides.forEach((s, k) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - c); if (d < bd) { bd = d; best = k; } });
+      if (best < n) jump(best + n); else if (best >= 2 * n) jump(best - n); else if (best !== i) { i = best; mark(); }
+    }
     function restart(){ clearInterval(timer); timer = setInterval(() => go(i + 1), ms); }
     document.getElementById(prevId).onclick = () => { go(i - 1); restart(); };
     document.getElementById(nextId).onclick = () => { go(i + 1); restart(); };
-    let t; v.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
-      const vr = v.getBoundingClientRect(), c = vr.left + vr.width / 2; let best = 0, bd = 1e9;
-      slides.forEach((s, k) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - c); if (d < bd) { bd = d; best = k; } });
-      if (best !== i) { i = best; mark(); } }, 40); });
+    let t; v.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(settle, 140); });
     v.addEventListener('pointerdown', () => clearInterval(timer));
-    window.addEventListener('resize', () => go(i, true));
-    go(0, true); restart();
+    v.addEventListener('pointerup', restart);
+    window.addEventListener('resize', () => jump(i));
+    jump(n); restart();
   }
   carousel('baView', 'baDots', 'baPrev', 'baNext', 5000);
   carousel('rvView', 'rvDots', 'rvPrev', 'rvNext', 6000);
