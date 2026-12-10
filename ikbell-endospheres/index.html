@@ -237,11 +237,20 @@
     .header-wa{padding:11px 13px !important;}
   }
 
-  .hero-top{display:grid;grid-template-columns:1fr 42%;gap:14px;align-items:stretch;margin-bottom:14px;}
-  .hero-top h1{margin:0;align-self:center;}
-  .hero-pic{position:relative;padding:0 8px 8px 0;min-height:220px;}
-  .hero-pic::before{content:'';position:absolute;inset:8px 0 0 8px;border:2px solid var(--violet);border-radius:22px;}
-  .hero-pic img{position:relative;width:100%;height:100%;object-fit:cover;object-position:52% 12%;border-radius:22px;box-shadow:var(--shadow);}
+  .hero{padding:18px 0 36px !important;}
+  .hero-top{display:grid;grid-template-columns:1fr 46%;gap:6px;align-items:end;margin-bottom:18px;}
+  .hero-txt{padding-bottom:8px;}
+  .hero-top h1{font-size:28px !important;line-height:1.12;margin:0 0 10px;}
+  .hero .hero-txt p.sub{font-size:14px;line-height:1.45;margin-bottom:14px;}
+  .hero-price{border:1.5px solid var(--violet-line);background:#fff;border-radius:16px;padding:10px 14px;display:inline-block;box-shadow:var(--shadow);}
+  .hero-price small{display:block;font-size:12px;font-weight:700;color:var(--muted);}
+  .hero-price b{font-size:30px;color:var(--violet);line-height:1.1;}
+  .hero-price s{font-size:16px;color:var(--muted);margin-left:6px;}
+  .hero-pic{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-height:270px;}
+  .hero-pic::before{content:'';position:absolute;left:50%;bottom:6%;width:96%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(circle,#e4d9ff 0%,#f1ebff 60%,transparent 72%);border:2px solid var(--violet-line);}
+  .hero-pic img{position:relative;width:118%;max-width:none;margin-right:-14%;
+    -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,#000 82%,transparent 100%);}
   /* ===== Только мобильная версия: на любом экране сайт шириной с телефон ===== */
   html{background:#ece6fb;}
   body{max-width:480px;margin:0 auto;box-shadow:0 0 40px rgba(76,42,160,.12);min-height:100vh;}
@@ -270,16 +279,18 @@
   <div class="container hero-grid">
     <div>
       <div class="hero-top">
-        <h1>Cuerpo firme y <span class="accent">sin celulitis</span> con Body Endosphères</h1>
-        <div class="hero-pic"><img src="img/hero.jpeg" alt="Chica con cuerpo tonificado"></div>
+        <div class="hero-txt">
+          <h1>Cuerpo firme y <span class="accent">sin celulitis</span></h1>
+          <p class="sub">Body Endosphères con el <b>aparato original italiano</b>. Sin dolor y sin cirugía.</p>
+          <div class="hero-price">
+            <small>1 sesión · 60 min</small>
+            <div><b data-cfg="single.new">45€</b><s data-cfg="single.old">65€</s></div>
+          </div>
+        </div>
+        <div class="hero-pic"><img src="img/girl.webp" alt="Chica con cuerpo tonificado"></div>
       </div>
-      <p class="sub">Con el <b>aparato Endosphères original italiano</b>: efecto lifting y reducción de volumen, sin dolor y sin cirugía.</p>
-      <ul class="checks">
-        <li>Aparato original 🇮🇹</li><li>Sin dolor</li><li>Sin cirugía</li><li>Sesión de 60 min</li>
-      </ul>
       <div class="hero-cta">
         <a class="btn-wa pulse wa" href="#" target="_blank" rel="noopener" data-msg="general"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>Reservar por WhatsApp</a>
-        <div class="price-chip"><small>1 sesión</small><b data-cfg="single.new">45€</b><s data-cfg="single.old">65€</s></div>
       </div>
     </div>
   </div>
@@ -475,15 +486,15 @@
     slides.forEach((_, n) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', 'Ir a ' + (n + 1)); b.onclick = () => { go(n); restart(); }; dw.appendChild(b); });
     const dots = [...dw.querySelectorAll('.dot')];
     const mark = () => { slides.forEach((s, k) => s.classList.toggle('active', k === i)); dots.forEach((d, k) => d.classList.toggle('active', k === i)); };
-    const left = n => slides[n].offsetLeft - (v.clientWidth - slides[n].offsetWidth) / 2;
+    const left = n => { const r = slides[n].getBoundingClientRect(), vr = v.getBoundingClientRect(); return v.scrollLeft + (r.left - vr.left) - (vr.width - r.width) / 2; };
     function go(n, instant){ i = (n + slides.length) % slides.length; v.scrollTo({ left: left(i), behavior: instant ? 'auto' : 'smooth' }); mark(); }
     function restart(){ clearInterval(timer); timer = setInterval(() => go(i + 1), ms); }
     document.getElementById(prevId).onclick = () => { go(i - 1); restart(); };
     document.getElementById(nextId).onclick = () => { go(i + 1); restart(); };
     let t; v.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
-      const c = v.scrollLeft + v.clientWidth / 2; let best = 0, bd = 1e9;
-      slides.forEach((s, k) => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - c); if (d < bd) { bd = d; best = k; } });
-      if (best !== i) { i = best; mark(); } }, 80); });
+      const vr = v.getBoundingClientRect(), c = vr.left + vr.width / 2; let best = 0, bd = 1e9;
+      slides.forEach((s, k) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - c); if (d < bd) { bd = d; best = k; } });
+      if (best !== i) { i = best; mark(); } }, 40); });
     v.addEventListener('pointerdown', () => clearInterval(timer));
     window.addEventListener('resize', () => go(i, true));
     go(0, true); restart();
